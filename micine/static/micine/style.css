@@ -1,0 +1,220 @@
+/* Estilos para Registro y Login */
+body.registro,
+body.login {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+body.registro .container,
+body.login .container {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  width: 300px;
+}
+
+body.registro h2,
+body.login h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+body.registro form input[type="text"],
+body.registro form input[type="password"],
+body.login form input[type="text"],
+body.login form input[type="password"] {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+body.registro form button,
+body.login form button {
+  width: 100%;
+  padding: 0.6rem;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+body.registro form button:hover,
+body.login form button:hover {
+  background-color: #0056b3;
+}
+
+body.registro .login-link,
+body.login .register-link {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+body.registro .login-link a,
+body.login .register-link a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+body.registro .login-link a:hover,
+body.login .register-link a:hover {
+  text-decoration: underline;
+}
+
+body.registro .errorlist,
+body.login .errorlist {
+  color: red;
+  margin-bottom: 1rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+
+/* Estilos para Cartelera, Snacks y Contacto */
+body.cartelera,
+body.snacks,
+body.contacto {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #eee;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra de navegación */
+nav {
+  background-color: #1f1f1f;
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+nav a {
+  color: #eee;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #007bff;
+}
+
+/* Contenedor principal */
+.main-container {
+  flex-grow: 1;
+  padding: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Títulos */
+h1, h2 {
+  margin-bottom: 1rem;
+  color: #eee;
+}
+
+/* Cartelera - Películas */
+.pelicula-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 1.5rem;
+}
+
+.pelicula-card {
+  background-color: #222;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 0 6px #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pelicula-card img {
+  max-width: 100%;
+  border-radius: 5px;
+  margin-bottom: 0.8rem;
+  object-fit: cover;
+  height: 300px;
+}
+
+.pelicula-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #fff;
+}
+
+.pelicula-card p {
+  flex-grow: 1;
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+.pelicula-card a {
+  text-align: center;
+  background-color: #007bff;
+  padding: 0.5rem;
+  color: white;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.pelicula-card a:hover {
+  background-color: #0056b3;
+}
+
+/* Snacks */
+.snack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.snack-card {
+  background-color: #222;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 6px #000;
+  width: 180px;
+  text-align: center;
+}
+
+.snack-card img {
+  max-width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 0.5rem;
+}
+
+.snack-card h3 {
+  margin: 0.5rem 0;
+  color: #fff;
+}
+
+.snack-card p {
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+/* Contacto */
+.contacto p {
+  max-width: 600px;
+  line-height: 1.5;
+  font-size: 1rem;
+  color: #ccc;
+}

@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cartelera - Cine</title>
+    <link rel="stylesheet" href="{% static 'micine/style.css' %}" />
+</head>
+<body class="cartelera">
+    <nav class="navbar">
+        <a href="{% url 'home' %}">Cartelera</a>
+        <a href="{% url 'snacks' %}">Snacks</a>
+        <a href="{% url 'contacto' %}">Contacto</a>
+        <a href="{% url 'logout' %}">Cerrar sesión</a>
+    </nav>
+
+    <main class="main-container">
+        <h1>Cartelera</h1>
+        <p>¡Elige la película que quieres ver!</p>
+        <div class="peliculas-grid">
+            {% for pelicula in peliculas %}
+            <div class="pelicula-card">
+                {% if pelicula.imagen_url %}
+                    <img src="{{ pelicula.imagen_url }}" alt="Poster de {{ pelicula.titulo }}">
+                {% else %}
+                    <div class="placeholder-img">Sin imagen</div>
+                {% endif %}
+                <h3>{{ pelicula.titulo }}</h3>
+                <p><strong>Género:</strong> {{ pelicula.genero }}</p>
+                <p><strong>Duración:</strong> {{ pelicula.duracion }} minutos</p>
+                <a href="{% url 'funciones_por_pelicula' pelicula.id %}" class="btn">Ver funciones</a>
+            </div>
+            {% empty %}
+            <p>No hay películas disponibles en este momento.</p>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
