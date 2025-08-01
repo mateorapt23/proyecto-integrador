@@ -3,6 +3,12 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import login, logout, authenticate
 from .models import Pelicula, Funcion, Asiento, Snack
 from django.contrib.auth.decorators import login_required
+from django.db import IntegrityError
+from .models import Compra
+from django.contrib import messages
+import json
+from django.utils import timezone
+
 
 
 def registro(request):
@@ -49,21 +55,72 @@ def funciones_por_pelicula(request, pelicula_id):
 
 def asientos(request, funcion_id):
     funcion = get_object_or_404(Funcion, id=funcion_id)
-    asientos = Asiento.objects.filter(funcion=funcion).order_by('fila', 'columna')
-    
-    # Para visualización sencilla, podemos hacer una matriz de asientos
     filas = funcion.sala.filas
     columnas = funcion.sala.columnas
-    
+    asientos_vendidos = Asiento.objects.filter(funcion=funcion).values_list('fila', 'columna')
+
+    if request.method == 'POST':
+        fila = int(request.POST.get('fila'))
+        columna = int(request.POST.get('columna'))
+        return redirect('comprar_asientos', funcion_id=funcion.id)
+
     matriz_asientos = []
     for fila_num in range(1, filas + 1):
         fila_asientos = []
         for col_num in range(1, columnas + 1):
-            asiento = asientos.filter(fila=fila_num, columna=col_num).first()
-            fila_asientos.append(asiento)
+            vendido = (fila_num, col_num) in asientos_vendidos
+            fila_asientos.append({
+                'fila': fila_num,
+                'columna': col_num,
+                'vendido': vendido,
+            })
         matriz_asientos.append(fila_asientos)
-    
+
     return render(request, 'micine/asientos.html', {
         'funcion': funcion,
         'matriz_asientos': matriz_asientos,
     })
+
+def comprar_asientos(request, funcion_id):
+    funcion = get_object_or_404(Funcion, id=funcion_id)
+
+    if request.method == 'POST':
+        asientos_seleccionados = json.loads(request.POST.get('asientos', '[]'))
+        exitos = 0
+        errores = 0
+
+        for asiento_str in asientos_seleccionados:
+            fila, columna = map(int, asiento_str.split('-'))
+
+            # Verifica si el asiento ya existe (vendido)
+            ya_existente = Asiento.objects.filter(
+                funcion=funcion,
+                fila=fila,
+                columna=columna
+            ).exists()
+
+            if not ya_existente:
+                # Crear el asiento como vendido
+                asiento = Asiento.objects.create(
+                    funcion=funcion,
+                    fila=fila,
+                    columna=columna,
+                    estado='vendido'
+                )
+                # Registrar la compra
+                Compra.objects.create(
+                    usuario=request.user,
+                    funcion=funcion,
+                    asiento=asiento,
+                    fecha_compra=timezone.now()
+                )
+                exitos += 1
+            else:
+                errores += 1
+
+        if exitos:
+            messages.success(request, f'{exitos} asiento(s) comprado(s) exitosamente.')
+        if errores:
+            messages.warning(request, f'{errores} asiento(s) ya estaban ocupados.')
+
+        return redirect('asientos', funcion_id=funcion.id)

@@ -32,10 +32,13 @@ class Asiento(models.Model):
     funcion = models.ForeignKey(Funcion, on_delete=models.CASCADE)
     fila = models.IntegerField()
     columna = models.IntegerField()
-    estado = models.CharField(max_length=10, choices=[('disponible', 'Disponible'), ('reservado', 'Reservado'), ('vendido', 'Vendido')], default='disponible')
+    estado = models.CharField(max_length=10, default='vendido')  # ya no usamos 'disponible'
 
     def __str__(self):
-        return f"Asiento {self.fila}-{self.columna} - {self.estado}"
+        return f"F{self.fila}-C{self.columna} ({self.estado})"
+    
+    class Meta:
+        unique_together = ('funcion', 'fila', 'columna')
 
 class Snack(models.Model):
     nombre = models.CharField(max_length=100)
@@ -44,3 +47,21 @@ class Snack(models.Model):
 
     def __str__(self):
         return self.nombre
+    
+class Compra(models.Model):
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
+    funcion = models.ForeignKey(Funcion, on_delete=models.CASCADE)
+    asiento = models.OneToOneField(Asiento, on_delete=models.CASCADE)
+    fecha_compra = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.usuario} - {self.funcion} - Asiento {self.asiento}"
+    
+class SnacksCompra(models.Model):
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
+    snack = models.ForeignKey(Snack, on_delete=models.CASCADE)
+    cantidad = models.PositiveIntegerField(default=1)
+    fecha_compra = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.usuario.username} compró {self.cantidad} x {self.snack.nombre}"

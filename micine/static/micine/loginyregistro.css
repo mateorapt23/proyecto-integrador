@@ -1,0 +1,78 @@
+/* Estilos para Registro y Login */
+body.registro,
+body.login {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+body.registro .container,
+body.login .container {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  width: 300px;
+}
+
+body.registro h2,
+body.login h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+body.registro form input[type="text"],
+body.registro form input[type="password"],
+body.login form input[type="text"],
+body.login form input[type="password"] {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+body.registro form button,
+body.login form button {
+  width: 100%;
+  padding: 0.6rem;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+body.registro form button:hover,
+body.login form button:hover {
+  background-color: #0056b3;
+}
+
+body.registro .login-link,
+body.login .register-link {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+body.registro .login-link a,
+body.login .register-link a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+body.registro .login-link a:hover,
+body.login .register-link a:hover {
+  text-decoration: underline;
+}
+
+body.registro .errorlist,
+body.login .errorlist {
+  color: red;
+  margin-bottom: 1rem;
+  list-style: none;
+  padding-left: 0;
+}

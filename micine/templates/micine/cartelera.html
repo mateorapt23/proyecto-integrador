@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <title>Cartelera - Cine</title>
-    <link rel="stylesheet" href="{% static 'micine/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'micine/cine.css' %}" />
 </head>
 <body class="cartelera">
     <nav class="navbar">
@@ -16,24 +16,29 @@
 
     <main class="main-container">
         <h1>Cartelera</h1>
-        <p>¡Elige la película que quieres ver!</p>
-        <div class="peliculas-grid">
+        <p style="text-align:center; margin-bottom: 2rem;">¡Elige la película que quieres ver!</p>
+
+        {% if peliculas %}
+        <ul class="funciones-list">
             {% for pelicula in peliculas %}
-            <div class="pelicula-card">
-                {% if pelicula.imagen_url %}
-                    <img src="{{ pelicula.imagen_url }}" alt="Poster de {{ pelicula.titulo }}">
+            <li>
+                {% if pelicula.imagen %}
+                    <img src="{{ pelicula.imagen.url }}" alt="Poster de {{ pelicula.titulo }}" />
                 {% else %}
-                    <div class="placeholder-img">Sin imagen</div>
+                    <div style="width:100%; height: 320px; background:#2a002a; border-radius: 20px; color:#ff99bb; display:flex; align-items:center; justify-content:center; font-style:italic; font-weight:bold;">
+                        Sin imagen
+                    </div>
                 {% endif %}
-                <h3>{{ pelicula.titulo }}</h3>
-                <p><strong>Género:</strong> {{ pelicula.genero }}</p>
-                <p><strong>Duración:</strong> {{ pelicula.duracion }} minutos</p>
-                <a href="{% url 'funciones_por_pelicula' pelicula.id %}" class="btn">Ver funciones</a>
-            </div>
-            {% empty %}
-            <p>No hay películas disponibles en este momento.</p>
+                <div class="funcion-info">
+                    <h3>{{ pelicula.titulo }}</h3>
+                    <a href="{% url 'funciones_por_pelicula' pelicula.id %}" class="btn">Ver funciones</a>
+                </div>
+            </li>
             {% endfor %}
-        </div>
+        </ul>
+        {% else %}
+        <p class="no-funciones">No hay películas disponibles en este momento.</p>
+        {% endif %}
     </main>
 </body>
 </html>

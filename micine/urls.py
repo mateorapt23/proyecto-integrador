@@ -9,6 +9,7 @@ urlpatterns = [
     path('snacks/', views.snacks, name='snacks'),
     path('contacto/', views.contacto, name='contacto'),
     path('funciones/<int:pelicula_id>/', views.funciones_por_pelicula, name='funciones_por_pelicula'),
-    path('asientos/<int:funcion_id>/', views.asientos, name='asientos'),
+    path('funcion/<int:funcion_id>/asientos/', views.asientos, name='asientos'),
+    path('comprar_asientos/<int:funcion_id>/', views.comprar_asientos, name='comprar_asientos'),
     path('home/', views.home, name='home'),  # cartelera queda en /home/
 ]
