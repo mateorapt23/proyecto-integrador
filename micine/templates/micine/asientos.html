@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Asientos - {{ funcion.pelicula.titulo }} ({{ funcion.fecha }} {{ funcion.hora }})</title>
+  <link rel="stylesheet" href="{% static 'micine/asientos.css' %}" />
+  <script defer src="{% static 'micine/scriptasientos.js' %}"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{% url 'home' %}">Cartelera</a>
+    <a href="{% url 'snacks' %}">Snacks</a>
+    <a href="{% url 'contacto' %}">Contacto</a>
+    <a href="{% url 'logout' %}">Cerrar sesión</a>
+  </nav>
+
+  <main class="main-container">
+    <h1>Selecciona tus asientos para "{{ funcion.pelicula.titulo }}"</h1>
+    <p><strong>Sala:</strong> {{ funcion.sala.nombre }} | <strong>Fecha:</strong> {{ funcion.fecha }} | <strong>Hora:</strong> {{ funcion.hora }}</p>
+
+    <form id="form-asientos" method="post" action="{% url 'comprar_asientos' funcion.id %}">
+      {% csrf_token %}
+      <div class="asientos-grid">
+        {% for fila in matriz_asientos %}
+          <div class="fila-asientos">
+            {% for asiento in fila %}
+              {% if asiento.vendido %}
+                <div class="asiento vendido" data-fila="{{ asiento.fila }}" data-columna="{{ asiento.columna }}" title="Asiento ocupado" tabindex="-1">
+                  X
+                </div>
+              {% else %}
+                <div class="asiento disponible" data-fila="{{ asiento.fila }}" data-columna="{{ asiento.columna }}" title="Asiento disponible" tabindex="0">
+                  {{ asiento.fila }}-{{ asiento.columna }}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <input type="hidden" name="asientos" id="asientos-seleccionados" value="[]" />
+      <button type="submit" class="btn">Comprar Asientos Seleccionados</button>
+    </form>
+  </main>
+</body>
+</html>
